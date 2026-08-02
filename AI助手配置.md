@@ -1,4 +1,4 @@
-﻿# AI 助手配置
+# AI 助手配置
 
 ## 支持的 AI 供应商
 
@@ -81,7 +81,8 @@ PowerBox 目前支持以下 **6 家 AI 供应商**（源码详见 AIApiClient.cp
 
 - 点击"历史"按钮打开历史对话管理对话框
 - 可查看、加载、重命名、删除已保存的对话记录
-- 对话自动保存，下次启动可继续之前的对话
+- 对话自动保存，默认保存在 `%AppData%\PowerBox\conversations\` 目录（以 `.conv` 文件格式存储），可在 `config.ini` 的 `[Paths]` 节的 `ConversationDir` 中自定义保存路径
+- 下次启动可继续之前的对话
 
 ### 进程 AI 分析
 

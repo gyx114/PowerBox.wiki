@@ -19,14 +19,16 @@ A: PowerBox 是开源项目，源码完全可见，不会包含恶意代码。�
 A: PowerBox 是绿色软件，无需安装。卸载方法：
 1. 直接删除 `PowerBox.exe` 文件
 2. 如果设置了开机自启，请先取消勾选"开机自启"选项，或手动删除注册表启动项
-3. 配置文件位于 `%AppData%\PowerBox\`，如需完全清除可一并删除该目录
+3. 配置文件为可执行文件所在目录下的 `config.ini`，如需完全清除可一并删除该文件
+4. 右键菜单字典数据的缓存文件位于 `%AppData%\PowerBox\`，如需完全清除可一并删除该目录
 
 ### Q: 配置文件保存在哪里？
 
 A: 配置文件保存在以下位置：
-- **应用配置**: `%AppData%\PowerBox\` 目录下的 INI 文件
-- 具体路径：`C:\Users\<用户名>\AppData\Roaming\PowerBox\`
-- 包含：应用设置、应用快捷路径、AI 配置、Git 命令列表等
+- **应用配置**: 可执行文件所在目录下的 `config.ini`（例如 `PowerBox.exe` 所在目录）
+- 包含：应用设置、应用快捷路径、AI 配置、Git 命令列表、连点器参数等
+- **右键菜单字典数据**: `%AppData%\PowerBox\` 目录（缓存文件、备份文件）
+- **对话历史**: 默认保存在 `%AppData%\PowerBox\conversations\`，可在 `config.ini` 的 `[Paths]` 节的 `ConversationDir` 中自定义
 
 ## AI 相关
 
@@ -40,7 +42,7 @@ A: 请按以下步骤排查：
 
 2. **检查网络环境**
    - OpenAI 的 API 在大陆地区可能无法直接访问，需要配置代理
-   - DeepSeek 的 API 在国内可直接访问
+   - DeepSeek、通义千问、智谱AI、Moonshot、硅基流动的 API 在国内可直接访问
    - 确认防火墙没有阻止 PowerBox 的网络访问
 
 3. **检查 API 余额**
