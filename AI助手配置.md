@@ -1,30 +1,54 @@
-# AI 助手配置
+﻿# AI 助手配置
 
 ## 支持的 AI 供应商
 
-PowerBox 目前支持以下 AI 供应商：
+PowerBox 目前支持以下 **6 家 AI 供应商**（源码详见 AIApiClient.cpp GetVendors() 方法）：
 
-| 供应商 | 默认模型 | 说明 |
-|--------|----------|------|
-| OpenAI | gpt-4o / gpt-4o-mini | 需拥有 OpenAI API Key |
-| DeepSeek | deepseek-chat | 推荐，国内可直接访问，价格较低 |
+| 供应商 | 默认模型 | API 端点 |
+|--------|----------|----------|
+| OpenAI | gpt-3.5-turbo | https://api.openai.com/v1/chat/completions |
+| DeepSeek | deepseek-v4-flash | https://api.deepseek.com/v1/chat/completions |
+| 通义千问 | qwen-turbo | https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions |
+| 智谱AI | glm-4-flash | https://open.bigmodel.cn/api/paas/v4/chat/completions |
+| Moonshot | moonshot-v1-8k | https://api.moonshot.cn/v1/chat/completions |
+| 硅基流动 | deepseek-ai/DeepSeek-V3 | https://api.siliconflow.cn/v1/chat/completions |
+
+> 提示：在设置对话框中切换供应商时，各供应商的 API Key 独立存储，互不影响（源码见 SettingsDlg.cpp OnCbnSelchangeAiVendor）。
 
 ## 获取 API Key
 
 ### OpenAI
-
 1. 访问 [OpenAI Platform](https://platform.openai.com/api-keys)
 2. 登录您的 OpenAI 账号
 3. 点击"Create new secret key"
 4. 复制生成的 API Key
 
 ### DeepSeek
-
 1. 访问 [DeepSeek 开放平台](https://platform.deepseek.com/)
 2. 注册并登录账号
 3. 进入"API Keys"页面
 4. 点击"创建 API Key"
 5. 复制生成的 API Key
+
+### 通义千问
+1. 访问 [阿里云百炼平台](https://bailian.console.aliyun.com/)
+2. 登录阿里云账号，开通百炼服务
+3. 在"API-KEY 管理"中创建 API Key
+
+### 智谱AI
+1. 访问 [智谱AI 开放平台](https://open.bigmodel.cn/)
+2. 注册并登录账号
+3. 进入"API Keys"页面创建 API Key
+
+### Moonshot
+1. 访问 [Moonshot 开放平台](https://platform.moonshot.cn/)
+2. 注册并登录账号
+3. 进入"API Keys"页面创建 API Key
+
+### 硅基流动
+1. 访问 [硅基流动平台](https://cloud.siliconflow.cn/)
+2. 注册并登录账号
+3. 进入"API 密钥"页面创建 API Key
 
 ## 配置步骤
 
@@ -33,10 +57,10 @@ PowerBox 目前支持以下 AI 供应商：
 3. 在设置对话框的 **AI 配置** 区域：
 
    **第一步：选择供应商**
-   - 在"AI 供应商"下拉框中选择 OpenAI 或 DeepSeek
+   - 在"AI 供应商"下拉框中选择你需要的供应商
 
    **第二步：填写 API Key**
-   - 在"API Key"输入框中粘贴您的 API Key
+   - 在"API Key"输入框中粘贴对应的 API Key
    - 点击"显示"按钮可查看/隐藏已输入的 Key（默认以星号隐藏）
 
    **第三步：保存设置**
@@ -49,7 +73,7 @@ PowerBox 目前支持以下 AI 供应商：
 ### AI 对话
 
 1. 在主窗口右侧 AI 面板底部的输入框中输入问题
-2. 按回车或点击发送按钮
+2. 按 **回车键** 或点击发送按钮（源码见 MFCApplication1Dlg.cpp PreTranslateMessage 中 IDC_EDIT_AI_INPUT 的处理）
 3. AI 回复将以 Markdown 格式渲染显示在面板中
 4. 支持流式输出，实时显示回复内容
 
