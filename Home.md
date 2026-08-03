@@ -1,4 +1,4 @@
-# PowerBox 项目概览
+﻿# PowerBox 项目概览
 
 ## 项目简介
 
@@ -15,10 +15,12 @@ PowerBox 是一款基于 VS MFC 实现的 Windows 桌面工具箱，集成 AI �
 | OCR 识别 | Windows OCR API (Windows.Media.Ocr) |
 | Markdown 渲染 | WebBrowser 控件 + marked.js |
 | 构建工具 | Visual Studio 2022 + MSBuild |
+| 多语言 | INI 文件 + 内置默认值，支持中文/英文切换 |
 | 许可证 | MIT |
 
 ## 主要功能
 
+- **多语言界面** -- 支持中文/英文切换，语言文件位于 `lang/` 目录，可自由扩展
 - **AI 助手** -- 对话问答、进程 AI 分析、全进程 AI 扫描、AI 批量重命名
 - **进程管理** -- 枚举进程、CPU/内存监控、排序过滤、结束进程、定位文件
 - **启动项管理** -- 查看/添加/删除注册表启动项
